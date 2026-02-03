@@ -237,7 +237,81 @@
         // Stagger the gallery photo animations
         document.querySelectorAll('.photo-card').forEach((card, index) => {
             card.style.transitionDelay = `${(index % 3) * 0.2}s`;
+        <style>
+    /* Heart Animation Styles */
+    .heart-particle {
+        position: fixed;
+        pointer-events: none;
+        z-index: 999;
+        font-size: 20px;
+        user-select: none;
+        animation: fall linear forwards;
+    }
+
+    @keyframes fall {
+        to {
+            transform: translateY(100vh) rotate(360deg);
+            opacity: 0;
+        }
+    }
+</style>
+
+<script>
+    // 1. Scroll & Heart Explosion Function
+    function scrollToGallery() {
+        // Trigger the heart explosion
+        createHeartExplosion();
+        
+        // Scroll to the gallery
+        document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    // 2. Heart Burst Logic
+    function createHeartExplosion() {
+        const heartCount = 30;
+        const hearts = ['❤️', '💖', '💕', '💗', '🌸'];
+        
+        for (let i = 0; i < heartCount; i++) {
+            const heart = document.createElement('div');
+            heart.className = 'heart-particle';
+            heart.innerHTML = hearts[Math.floor(Math.random() * hearts.length)];
+            
+            // Random horizontal start position
+            heart.style.left = Math.random() * 100 + 'vw';
+            // Random start height (top of screen)
+            heart.style.top = '-5vh';
+            // Randomize fall speed and delay
+            heart.style.animationDuration = (Math.random() * 2 + 3) + 's';
+            heart.style.opacity = Math.random();
+            heart.style.fontSize = (Math.random() * 20 + 10) + 'px';
+
+            document.body.appendChild(heart);
+
+            // Clean up the heart after animation ends
+            setTimeout(() => {
+                heart.remove();
+            }, 5000);
+        }
+    }
+
+    // 3. Keep the existing Reveal Logic
+    const observerOptions = { threshold: 0.15 };
+    const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+            if (entry.isIntersecting) {
+                entry.target.classList.add('active');
+            }
         });
+    }, observerOptions);
+
+    document.querySelectorAll('.reveal').forEach((el) => {
+        observer.observe(el);
+    });
+
+    document.querySelectorAll('.photo-card').forEach((card, index) => {
+        card.style.transitionDelay = `${(index % 3) * 0.2}s`;
+    });
+</script>});
     </script>
 </body>
 </html>
