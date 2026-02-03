@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday, Baby!</title>
+    <link href="https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Quicksand:wght@400;500&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --bg-cream: #fdf6e3;
+            --text-brown: #5d4037;
+            --pink-accent: #ff8a80;
+            --purple-bg: #b39ddb;
+        }
+
+        body, html {
+            margin: 0;
+            padding: 0;
+            font-family: 'Quicksand', sans-serif;
+            background-color: var(--bg-cream);
+            color: var(--text-brown);
+            scroll-behavior: smooth;
+            overflow-x: hidden;
+        }
+
+        /* Animation Classes */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s ease-out;
+        }
+
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Hero Section */
+        .hero {
+            height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            position: relative;
+        }
+
+        h1 {
+            font-family: 'Dancing Script', cursive;
+            font-size: 3.5rem;
+            margin-bottom: 0.5rem;
+            animation: fadeIn 2s ease-in;
+        }
+
+        @keyframes fadeIn {
+            from { opacity: 0; }
+            to { opacity: 1; }
+        }
+
+        .subtitle {
+            font-size: 1.1rem;
+            max-width: 80%;
+            margin-bottom: 2rem;
+        }
+
+        .btn-celebrate {
+            background-color: var(--pink-accent);
+            color: white;
+            border: none;
+            padding: 12px 25px;
+            border-radius: 25px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: transform 0.2s;
+            box-shadow: 0 4px 15px rgba(255, 138, 128, 0.4);
+        }
+
+        .btn-celebrate:hover {
+            transform: scale(1.1);
+        }
+
+        /* Gallery Section */
+        .section-title {
+            text-align: center;
+            font-family: 'Dancing Script', cursive;
+            font-size: 2.8rem;
+            padding: 3rem 0;
+        }
+
+        .gallery-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            padding: 0 20px 60px 20px;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .photo-card {
+            background: white;
+            padding: 12px;
+            box-shadow: 0 10px 20px rgba(0,0,0,0.05);
+            border-radius: 12px;
+            text-align: center;
+            /* Staggered transition delay will be added via JS */
+        }
+
+        .photo-card img {
+            width: 100%;
+            aspect-ratio: 1/1;
+            object-fit: cover;
+            border-radius: 8px;
+        }
+
+        .caption {
+            font-size: 0.85rem;
+            margin-top: 10px;
+            font-style: italic;
+            color: #888;
+        }
+
+        /* Floating Decor */
+        .floating {
+            position: absolute;
+            animation: float 6s infinite ease-in-out;
+            opacity: 0.5;
+            z-index: 0;
+        }
+
+        @keyframes float {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-30px) rotate(15deg); }
+        }
+
+        /* Message Section */
+        .message-box {
+            background: var(--purple-bg);
+            color: white;
+            padding: 80px 20px;
+            text-align: center;
+        }
+
+        .message-content {
+            max-width: 700px;
+            margin: 0 auto;
+            line-height: 1.8;
+            font-size: 1.1rem;
+        }
+
+        @media (max-width: 768px) {
+            .gallery-grid { grid-template-columns: 1fr 1fr; }
+            h1 { font-size: 2.5rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="floating" style="top: 15%; left: 5%; font-size: 2rem;">🦋</div>
+    <div class="floating" style="top: 25%; right: 8%; animation-delay: 1s; font-size: 1.5rem;">🌸</div>
+    <div class="floating" style="bottom: 10%; left: 10%; animation-delay: 2s; font-size: 2rem;">💖</div>
+
+    <section class="hero">
+        <h1 class="reveal">Happy Birthday, Baby!</h1>
+        <p class="subtitle reveal" style="transition-delay: 0.2s;">
+            Today is all about celebrating you and the joy you bring to my life
+        </p>
+        <div class="reveal" style="margin-bottom: 25px; transition-delay: 0.4s;">❤️❤️❤️❤️❤️</div>
+        <button class="btn-celebrate reveal" style="transition-delay: 0.6s;" onclick="scrollToGallery()">
+            Start the Celebration
+        </button>
+    </section>
+
+    <section id="gallery">
+        <h2 class="section-title reveal">Our Beautiful Memories</h2>
+        <div class="gallery-grid">
+            <div class="photo-card reveal">
+                <img src="https://via.placeholder.com/300" alt="Memory">
+                <div class="caption">With you, everything feels right.</div>
+            </div>
+            <div class="photo-card reveal">
+                <img src="https://via.placeholder.com/300" alt="Memory">
+                <div class="caption">You're my favorite place to be.</div>
+            </div>
+            <div class="photo-card reveal">
+                <img src="https://via.placeholder.com/300" alt="Memory">
+                <div class="caption">The reason my days smile.</div>
+            </div>
+            <div class="photo-card reveal">
+                <img src="https://via.placeholder.com/300" alt="Memory">
+                <div class="caption">My heart chose you.</div>
+            </div>
+            <div class="photo-card reveal">
+                <img src="https://via.placeholder.com/300" alt="Memory">
+                <div class="caption">Life is better with you in it.</div>
+            </div>
+            <div class="photo-card reveal">
+                <img src="https://via.placeholder.com/300" alt="Memory">
+                <div class="caption">You're not just my love, you're my peace.</div>
+            </div>
+        </div>
+    </section>
+
+    <section class="message-box">
+        <div class="message-content reveal">
+            <h3 style="font-family: 'Dancing Script', cursive; font-size: 2rem;">A Special Message For You</h3>
+            <p>Happy Birthday to the most beautiful soul in my life. You make my world brighter just by being in it. Every smile of yours feels like a gift meant just for me. Thank you for loving me, supporting me, and understanding me.</p>
+            <p>With you, every moment becomes special and meaningful. I wish you endless happiness, success, and peace today and always. I'm grateful every day that I get to call you mine.</p>
+            <p style="margin-top: 30px; font-weight: bold;">Happy Birthday, my love! ❤️</p>
+        </div>
+    </section>
+
+    <script>
+        // Scroll to Gallery Function
+        function scrollToGallery() {
+            document.getElementById('gallery').scrollIntoView({ behavior: 'smooth' });
+        }
+
+        // Intersection Observer for Reveal Animations
+        const observerOptions = {
+            threshold: 0.15
+        };
+
+        const observer = new IntersectionObserver((entries) => {
+            entries.forEach(entry => {
+                if (entry.isIntersecting) {
+                    entry.target.classList.add('active');
+                }
+            });
+        }, observerOptions);
+
+        // Target all elements with the 'reveal' class
+        document.querySelectorAll('.reveal').forEach((el) => {
+            observer.observe(el);
+        });
+
+        // Stagger the gallery photo animations
+        document.querySelectorAll('.photo-card').forEach((card, index) => {
+            card.style.transitionDelay = `${(index % 3) * 0.2}s`;
+        });
+    </script>
+</body>
+</html>
